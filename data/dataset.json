@@ -1,0 +1,78 @@
+[
+  {
+    "id": "debate_1770929755536_2dgmkcs",
+    "timestamp": "2026-02-12T20:55:55.536Z",
+    "claim": "A Terra é plana",
+    "proArgument": {
+      "role": "pro",
+      "content": "## Argumento a Favor — Advogado de Defesa\n\nO advogado de defesa apresenta os seguintes pontos em favor da afirmação \"A Terra é plana\":\n\n**1. Percepção sensorial direta:** No dia a dia, a superfície da Terra parece plana ao observador comum. Ao olhar para um horizonte distante em uma planície ou no mar, a linha do horizonte aparenta ser reta e nivelada. A experiência humana imediata não sugere curvatura.\n\n**2. Tradição histórica:** Diversas civilizações antigas — incluindo interpretações de textos mesopotâmicos, egípcios e de certas passagens bíblicas (como Isaías 40:22, interpretado por alguns como \"círculo\" plano, e referências aos \"quatro cantos da Terra\") — conceberam a Terra como plana. A Flat Earth Society, fundada por Samuel Shenton em 1956 e continuada por Charles K. Johnson, manteve essa tradição.\n\n**3. Questionamento de evidências fotográficas:** Defensores argumentam que fotografias da Terra vista do espaço poderiam ser composições digitais (composites), já que a NASA e outras agências espaciais frequentemente utilizam técnicas de montagem para criar imagens completas do globo. A famosa \"Blue Marble\" de 1972 e imagens subsequentes são questionadas quanto à sua autenticidade.\n\n**4. Argumentos sobre a água:** A água, por sua natureza, busca seu nível e se acomoda em superfícies planas. Defensores argumentam que grandes corpos d'água como lagos e oceanos não demonstram curvatura mensurável em experimentos locais.\n\n**5. O experimento de Bedford Level (1838):** Samuel Rowbotham realizou um experimento no canal de Bedford Level, na Inglaterra, afirmando ter observado um barco a 6 milhas de distância sem a curvatura esperada, o que ele interpretou como prova de uma superfície plana.\n\n**6. Desconfiança institucional:** Defensores argumentam que existe uma conspiração envolvendo agências espaciais, governos e instituições científicas para manter a \"mentira\" do globo, motivada por razões políticas e financeiras.",
+      "confidence": 2,
+      "sources": [
+        "Samuel Rowbotham, 'Zetetic Astronomy: Earth Not a Globe' (1865)",
+        "Flat Earth Society (theflatearthsociety.org)",
+        "Charles K. Johnson, presidente da Flat Earth Society (1972-2001)",
+        "Interpretações literalistas de textos bíblicos (Isaías 40:22, Apocalipse 7:1)"
+      ]
+    },
+    "contraArgument": {
+      "role": "contra",
+      "content": "## Argumento Contra — Promotor\n\nO promotor apresenta evidências esmagadoras de que a afirmação \"A Terra é plana\" é FALSA:\n\n**1. Evidência direta do espaço:** Desde 1961 (Yuri Gagarin) e 1969 (missões Apollo), seres humanos observaram diretamente a curvatura e a esfericidade da Terra. A foto \"Blue Marble\" (Apollo 17, 1972) e a \"Pale Blue Dot\" (Voyager 1, 1990) são registros diretos. Hoje, a Estação Espacial Internacional (ISS) transmite vídeo ao vivo mostrando a Terra esférica, e astronautas de dezenas de países e empresas privadas (SpaceX, Blue Origin) confirmam a forma do planeta.\n\n**2. Refutação completa do experimento de Bedford Level:** Em 1870, Alfred Russel Wallace repetiu o experimento de Rowbotham com controles adequados e demonstrou que a curvatura era mensurável. Rowbotham não havia contabilizado a refração atmosférica. O resultado de Wallace confirmou a curvatura prevista para uma Terra esférica.\n\n**3. Física gravitacional:** A lei da gravitação universal de Newton (1687) e a Relatividade Geral de Einstein (1915) explicam por que corpos massivos como a Terra assumem forma esférica — a gravidade puxa a matéria igualmente em todas as direções, formando uma esfera (na verdade, um esferoide oblato). Isso é observável em todos os planetas, luas e estrelas.\n\n**4. Observação de navios no horizonte:** Navios desaparecem \"de baixo para cima\" ao se afastarem — o casco desaparece primeiro, depois o mastro. Isso é consistente com uma superfície curva e inexplicável em uma Terra plana.\n\n**5. Fusos horários e movimento do Sol:** Em uma Terra plana, o Sol seria visível de todos os pontos simultaneamente. A existência de fusos horários, com dia e noite ocorrendo simultaneamente em diferentes partes do mundo, só é explicável com uma Terra esférica em rotação.\n\n**6. Voos circumnavegáveis:** Aviões e navios circunavegam a Terra regularmente. As rotas de voos transpolarestão e transoceânicos só fazem sentido geométrico em um globo. O GPS, baseado em satélites orbitando uma Terra esférica, funciona com precisão milimétrica.\n\n**7. Eclipses lunares:** A sombra da Terra projetada na Lua durante eclipses lunares é sempre circular, independente do ângulo — isso só é possível com um objeto esférico.\n\n**8. Medição de Eratóstenes (240 a.C.):** Há mais de 2.200 anos, Eratóstenes mediu a circunferência da Terra usando sombras em Siena e Alexandria, obtendo um resultado notavelmente preciso (~40.000 km). Isso prova que os gregos antigos já sabiam que a Terra era esférica.\n\n**9. Consenso científico universal:** 100% da comunidade científica relevante — física, astronomia, geologia, geodésia — confirma que a Terra é um esferoide oblato. Não existe um único estudo científico revisado por pares que sustente a Terra plana.\n\n**10. Falácia da conspiração:** O argumento de que todas as agências espaciais (NASA, ESA, Roscosmos, JAXA, ISRO, CNSA, SpaceX) e milhões de cientistas, pilotos, engenheiros e marinheiros participam de uma conspiração global é logisticamente impossível e não apresenta motivação coerente.",
+      "confidence": 99,
+      "sources": [
+        "Eratóstenes de Cirene, medição da circunferência terrestre (~240 a.C.)",
+        "Isaac Newton, 'Philosophiæ Naturalis Principia Mathematica' (1687)",
+        "Alfred Russel Wallace, repetição do experimento de Bedford Level (1870)",
+        "NASA — Apollo 17 'Blue Marble' photograph (1972)",
+        "Estação Espacial Internacional — transmissões ao vivo da órbita terrestre",
+        "Einstein, A. 'Die Grundlage der allgemeinen Relativitätstheorie' (1915)",
+        "Geodésia moderna e sistema GPS (constelação de 31 satélites em órbita)"
+      ]
+    },
+    "verdict": {
+      "decision": "falso",
+      "confidence": 99,
+      "reasoning": "## Raciocínio do Juiz\n\nApós avaliar cuidadosamente os argumentos de ambos os lados, o veredito é claro e inequívoco:\n\n**Os argumentos da defesa são extremamente frágeis:**\n- A percepção sensorial de \"planura\" é um argumento de escala: a Terra tem ~12.742 km de diâmetro, e a curvatura é de apenas ~8 polegadas por milha ao quadrado — imperceptível a olho nu em distâncias curtas, mas mensurável com instrumentos.\n- O apelo à tradição histórica é uma falácia (argumentum ad antiquitatem): civilizações antigas também acreditavam que o Sol girava ao redor da Terra.\n- O experimento de Bedford Level foi REFUTADO em 1870 por Alfred Russel Wallace com metodologia adequada.\n- O argumento da conspiração é infalsificável e logisticamente absurdo — exigiria a cooperação silenciosa de milhões de pessoas em centenas de países, incluindo nações rivais.\n- O questionamento das fotos espaciais ignora que existem MILHARES de imagens de dezenas de fontes independentes, incluindo empresas privadas sem vínculo governamental.\n\n**Os argumentos da promotoria são esmagadores:**\n- São sustentados por 2.200+ anos de ciência, desde Eratóstenes até a geodésia moderna.\n- São verificáveis por qualquer pessoa (observar navios no horizonte, verificar fusos horários, ver eclipses lunares).\n- São confirmados por múltiplas disciplinas científicas independentes.\n- São a base funcional de tecnologias que usamos diariamente (GPS, aviação, telecomunicações por satélite).\n- Representam o consenso de 100% da comunidade científica relevante.\n\nA disparidade entre os argumentos é abismal. A defesa não consegue apresentar uma única evidência empírica reproduzível, enquanto a promotoria apresenta dezenas de linhas de evidência independentes, todas convergindo para a mesma conclusão.\n\n**Veredito: FALSO, com confiança de 99%.** (O 1% restante representa a humildade epistêmica padrão, não uma dúvida real sobre a forma da Terra.)",
+      "summary": "A afirmação \"A Terra é plana\" é FALSA — refutada por mais de 2.200 anos de evidências científicas convergentes, observações diretas do espaço, leis da física e o consenso universal da comunidade científica."
+    }
+  },
+  {
+    "id": "debate_1770930305341_93eg51q",
+    "timestamp": "2026-02-12T21:05:05.341Z",
+    "claim": "Deus existe",
+    "proArgument": {
+      "role": "pro",
+      "content": "O argumento a favor da existência de Deus se sustenta em múltiplas linhas de raciocínio convergentes: (1) O Argumento Cosmológico Kalam demonstra que o universo, tendo começado a existir conforme evidenciado pelo Big Bang, requer uma causa transcendente ao espaço-tempo — identificada como Deus. (2) O Ajuste Fino das constantes fundamentais do universo (com probabilidades calculadas por Roger Penrose em 1 em 10^(10^123)) torna a hipótese de um designer intencional mais plausível que o acaso puro. (3) O Argumento Moral, articulado por C.S. Lewis, demonstra que verdades morais objetivas requerem um fundamento transcendente. (4) O problema difícil da consciência (Chalmers) permanece sem solução materialista, favorecendo um fundamento mental último. (5) A convergência de tradições filosóficas independentes (Aristóteles, Avicena, Tomás de Aquino, Leibniz) na conclusão de um Ser Necessário, combinada com bilhões de relatos de experiências religiosas ao longo da história, constitui evidência experiencial e filosófica significativa. Estes argumentos, tomados em conjunto, formam um caso cumulativo robusto.",
+      "confidence": 55,
+      "sources": [
+        "William Lane Craig - 'Reasonable Faith' (Argumento Cosmológico Kalam)",
+        "Roger Penrose - 'The Road to Reality' (Ajuste Fino)",
+        "C.S. Lewis - 'Mero Cristianismo' (Argumento Moral)",
+        "David Chalmers - 'The Conscious Mind' (Problema da Consciência)",
+        "Tomás de Aquino - 'Summa Theologiae' (Cinco Vias)",
+        "Leibniz - 'Monadologia' (Princípio da Razão Suficiente)",
+        "Alvin Plantinga - 'God and Other Minds' (Epistemologia Reformada)"
+      ]
+    },
+    "contraArgument": {
+      "role": "contra",
+      "content": "O argumento contra a existência de Deus também se sustenta em múltiplas linhas poderosas: (1) O Problema do Mal, formalizado por J.L. Mackie, demonstra uma contradição lógica entre as propriedades tradicionais de Deus (onipotência, onisciência, onibenevolência) e a existência de sofrimento gratuito massivo — holocaustos, doenças em crianças inocentes, catástrofes naturais sem propósito aparente. (2) A ausência completa de evidência empírica verificável para qualquer entidade sobrenatural, violando o princípio de que 'afirmações extraordinárias exigem evidências extraordinárias' (Sagan). (3) Explicações naturalistas suficientes: a evolução darwiniana explica a complexidade biológica, e a cosmologia moderna (multiverso, gravidade quântica) oferece alternativas ao ajuste fino sem necessidade de designer. (4) A existência de milhares de concepções mutuamente contraditórias de Deus sugere construção cultural, não percepção de realidade objetiva. (5) A psicologia evolutiva (Boyer, Dennett) explica completamente a origem das crenças religiosas por vieses cognitivos naturais (viés de agência, medo da morte). (6) A Navalha de Ockham favorece a explicação mais simples: o universo existe e segue leis naturais, sem necessidade de postular uma entidade infinitamente complexa adicional.",
+      "confidence": 55,
+      "sources": [
+        "J.L. Mackie - 'The Miracle of Theism' (Problema do Mal)",
+        "Carl Sagan - 'The Demon-Haunted World' (Ceticismo Científico)",
+        "Charles Darwin - 'A Origem das Espécies' (Seleção Natural)",
+        "Richard Dawkins - 'Deus, um Delírio' (Crítica ao Design)",
+        "Daniel Dennett - 'Breaking the Spell' (Explicação Cognitiva da Religião)",
+        "Pascal Boyer - 'Religion Explained' (Psicologia Evolutiva da Religião)",
+        "David Hume - 'Diálogos sobre a Religião Natural' (Crítica Filosófica)",
+        "Bertrand Russell - 'Por que não sou cristão' (Crítica Racional)"
+      ]
+    },
+    "verdict": {
+      "decision": "inconclusivo",
+      "confidence": 85,
+      "reasoning": "Após análise rigorosa de ambos os lados, este tribunal conclui que a questão da existência de Deus é genuinamente INCONCLUSIVA, e esta conclusão é emitida com alta confiança (85%). As razões são as seguintes:\n\n1. EQUILÍBRIO ARGUMENTATIVO: Ambos os lados apresentam argumentos filosóficos sofisticados e bem fundamentados. O argumento cosmológico é logicamente válido, mas sua premissa-chave (tudo que começa a existir tem uma causa) pode ser questionada no nível quântico. O problema do mal é poderoso, mas teodiceias como a de Plantinga oferecem respostas logicamente possíveis. Nenhum lado consegue refutar definitivamente o outro.\n\n2. LIMITAÇÃO EPISTÊMICA FUNDAMENTAL: A questão da existência de Deus transcende o domínio da verificação empírica. Deus, por definição na maioria das tradições teístas, é uma entidade transcendente ao universo físico. Isso significa que métodos científicos empíricos não podem confirmar nem refutar sua existência. Esta não é uma falha dos argumentos — é uma limitação intrínseca da questão.\n\n3. NATUREZA DA QUESTÃO: Diferentemente de afirmações factuais verificáveis ('a Terra é redonda', 'a água ferve a 100°C'), a existência de Deus é uma questão metafísica que envolve pressupostos filosóficos fundamentais sobre a natureza da realidade, causalidade e significado. Pensadores brilhantes de ambos os lados (Tomás de Aquino vs. Hume; Plantinga vs. Mackie; Craig vs. Dawkins) chegaram a conclusões opostas usando raciocínio rigoroso.\n\n4. ASSIMETRIA DE PROVA: O ônus da prova é debatível — teístas argumentam que a existência contingente do universo exige explicação, ateístas argumentam que quem afirma a existência deve prová-la. Esta disputa meta-argumentativa permanece ela própria irresolvida.\n\n5. VEREDITO: Este tribunal declara a afirmação 'Deus existe' como INCONCLUSIVA. Isso NÃO significa que a questão não importa ou que ambos os lados são igualmente fracos — significa que, com as ferramentas epistêmicas disponíveis à razão humana, não é possível determinar com certeza se a afirmação é verdadeira ou falsa. A questão permanece genuinamente aberta e é uma das mais profundas da filosofia humana.",
+      "summary": "A existência de Deus é uma questão metafísica genuinamente inconclusiva: ambos os lados apresentam argumentos filosoficamente robustos, e as limitações epistêmicas humanas impedem uma resolução definitiva."
+    }
+  }
+]

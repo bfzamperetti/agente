@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente Verificador</title>
+  <style>
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #16161f;
+      --bg-elevated: #1c1c28;
+      --bg-input: #1a1a26;
+      --border: #2a2a3a;
+      --border-subtle: #1f1f2e;
+      --text-primary: #e8e8f0;
+      --text-secondary: #9898b0;
+      --text-muted: #5a5a78;
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, 0.3);
+      --accent-light: #a29bfe;
+      --green: #00d2a0;
+      --green-bg: rgba(0, 210, 160, 0.08);
+      --green-border: rgba(0, 210, 160, 0.2);
+      --red: #ff6b6b;
+      --red-bg: rgba(255, 107, 107, 0.08);
+      --red-border: rgba(255, 107, 107, 0.2);
+      --yellow: #feca57;
+      --yellow-bg: rgba(254, 202, 87, 0.08);
+      --yellow-border: rgba(254, 202, 87, 0.2);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .ambient {
+      position: fixed; inset: 0; z-index: 0;
+      pointer-events: none; overflow: hidden;
+    }
+    .ambient::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px; top: -200px; right: -100px;
+      background: radial-gradient(circle, rgba(108,92,231,0.07) 0%, transparent 70%);
+      animation: float 20s ease-in-out infinite;
+    }
+    .ambient::after {
+      content: ''; position: absolute;
+      width: 500px; height: 500px; bottom: -150px; left: -100px;
+      background: radial-gradient(circle, rgba(0,210,160,0.05) 0%, transparent 70%);
+      animation: float 25s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%, 100% { transform: translate(0,0); }
+      50% { transform: translate(30px,-20px); }
+    }
+
+    .app {
+      position: relative; z-index: 1;
+      max-width: 1200px; margin: 0 auto; padding: 32px 24px;
+    }
+
+    /* HEADER */
+    .header { text-align: center; margin-bottom: 48px; }
+    .header .logo { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .header .logo-icon {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent), #a29bfe);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 30px var(--accent-glow);
+    }
+    .header h1 {
+      font-size: 28px; font-weight: 700; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+
+    /* STATS */
+    .stats-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 40px; }
+    .stat-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); padding: 20px; text-align: center; transition: all 0.2s;
+    }
+    .stat-card:hover { border-color: var(--border); transform: translateY(-2px); }
+    .stat-card .stat-value { font-size: 32px; font-weight: 700; letter-spacing: -1px; }
+    .stat-card .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+    .stat-card.total .stat-value { color: var(--accent-light); }
+    .stat-card.verdadeiro .stat-value { color: var(--green); }
+    .stat-card.falso .stat-value { color: var(--red); }
+    .stat-card.inconclusivo .stat-value { color: var(--yellow); }
+
+    /* CLAIM INPUT */
+    .claim-section { margin-bottom: 48px; }
+    .claim-input-wrapper {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg); padding: 6px;
+      display: flex; gap: 8px; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .claim-input-wrapper:focus-within {
+      border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .claim-input {
+      flex: 1; background: transparent; border: none;
+      color: var(--text-primary); font-size: 16px;
+      padding: 14px 18px; outline: none; font-family: inherit;
+    }
+    .claim-input::placeholder { color: var(--text-muted); }
+    .claim-btn {
+      background: linear-gradient(135deg, var(--accent), #7c6cf0);
+      color: white; border: none; border-radius: var(--radius);
+      padding: 14px 28px; font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; white-space: nowrap; font-family: inherit;
+    }
+    .claim-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 4px 20px var(--accent-glow); }
+    .claim-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* DURATION PICKER */
+    .duration-row {
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 12px; flex-wrap: wrap;
+    }
+    .duration-label {
+      font-size: 13px; color: var(--text-muted); white-space: nowrap;
+    }
+    .duration-options { display: flex; gap: 6px; }
+    .dur-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); font-size: 13px; padding: 6px 14px;
+      border-radius: 20px; cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .dur-btn:hover { border-color: var(--border); color: var(--text-primary); }
+    .dur-btn.active {
+      border-color: var(--accent); color: var(--accent-light);
+      background: rgba(108,92,231,0.12);
+    }
+    .duration-sep { width: 1px; height: 20px; background: var(--border-subtle); }
+    .claim-examples { display: flex; gap: 8px; flex-wrap: wrap; }
+    .example-chip {
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); font-size: 13px; padding: 6px 14px;
+      border-radius: 20px; cursor: pointer; transition: all 0.2s; font-family: inherit;
+    }
+    .example-chip:hover { border-color: var(--accent); color: var(--accent-light); background: rgba(108,92,231,0.08); }
+
+    /* ============================================
+       LIVE DEBATE OVERLAY
+       ============================================ */
+    .debate-overlay {
+      display: none; position: fixed; inset: 0;
+      background: var(--bg-primary); z-index: 100;
+      overflow-y: auto;
+    }
+    .debate-overlay.active { display: block; }
+    .debate-live {
+      max-width: 1000px; margin: 0 auto; padding: 32px 24px;
+    }
+
+    .live-header {
+      text-align: center; margin-bottom: 32px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border-subtle);
+    }
+    .live-claim {
+      font-size: 20px; font-weight: 700; margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+    .live-timer {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 6px 16px; font-size: 13px; color: var(--text-secondary);
+    }
+    .live-timer .timer-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red); animation: pulse 1.5s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+    }
+    .live-phase {
+      margin-top: 12px; font-size: 14px; color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    /* Round timeline */
+    .rounds-timeline { display: flex; flex-direction: column; gap: 24px; }
+
+    .round-block {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); overflow: hidden;
+      animation: slideIn 0.4s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .round-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 20px;
+      background: var(--bg-elevated); border-bottom: 1px solid var(--border-subtle);
+      font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
+      color: var(--text-muted); font-weight: 600;
+    }
+    .round-phase-tag {
+      font-size: 11px; padding: 2px 10px; border-radius: 10px;
+      background: rgba(108,92,231,0.15); color: var(--accent-light);
+    }
+    .round-columns {
+      display: grid; grid-template-columns: 1fr 1fr;
+    }
+    .round-col {
+      padding: 16px 20px;
+      font-size: 14px; color: var(--text-secondary); line-height: 1.7;
+    }
+    .round-col + .round-col { border-left: 1px solid var(--border-subtle); }
+    .round-col-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
+      font-weight: 600; margin-bottom: 8px;
+    }
+    .round-col.pro .round-col-label { color: var(--green); }
+    .round-col.contra .round-col-label { color: var(--red); }
+    .round-col .round-text { white-space: pre-wrap; }
+    .round-col .round-text.pending {
+      color: var(--text-muted); font-style: italic;
+    }
+
+    /* Judging state */
+    .judging-block {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); padding: 32px;
+      text-align: center; animation: slideIn 0.4s ease;
+    }
+    .judging-block .spinner {
+      width: 40px; height: 40px; border: 3px solid var(--border);
+      border-top-color: var(--accent); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .judging-block h3 { font-size: 16px; color: var(--text-primary); margin-bottom: 4px; }
+    .judging-block p { font-size: 13px; color: var(--text-muted); }
+
+    /* ============================================
+       SECTION HEADERS
+       ============================================ */
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .section-header h2 { font-size: 20px; font-weight: 600; }
+    .section-header .line { flex: 1; height: 1px; background: var(--border-subtle); }
+
+    /* DEBATE CARDS */
+    .debates-grid { display: flex; flex-direction: column; gap: 12px; }
+    .debate-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); padding: 20px 24px; cursor: pointer;
+      transition: all 0.2s;
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px;
+    }
+    .debate-card:hover { border-color: var(--border); transform: translateX(4px); background: var(--bg-elevated); }
+    .debate-card .verdict-badge {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .debate-card .verdict-badge.verdadeiro { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .debate-card .verdict-badge.falso { background: var(--red-bg); border: 1px solid var(--red-border); }
+    .debate-card .verdict-badge.inconclusivo { background: var(--yellow-bg); border: 1px solid var(--yellow-border); }
+    .debate-card .card-content h3 { font-size: 15px; font-weight: 500; margin-bottom: 4px; line-height: 1.4; }
+    .debate-card .card-meta { font-size: 12px; color: var(--text-muted); display: flex; gap: 12px; }
+    .debate-card .card-arrow { color: var(--text-muted); font-size: 18px; transition: transform 0.2s; }
+    .debate-card:hover .card-arrow { transform: translateX(4px); color: var(--accent-light); }
+
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+    .empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+
+    /* ============================================
+       DETAIL VIEW
+       ============================================ */
+    .detail-view { display: none; }
+    .detail-view.active { display: block; }
+    .debates-list.hidden { display: none; }
+
+    .back-btn {
+      background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+      color: var(--text-secondary); padding: 8px 16px; border-radius: var(--radius-sm);
+      cursor: pointer; font-size: 13px; font-family: inherit;
+      transition: all 0.2s; margin-bottom: 24px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .back-btn:hover { border-color: var(--border); color: var(--text-primary); }
+
+    .detail-claim { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 8px; line-height: 1.3; }
+    .detail-meta { color: var(--text-muted); font-size: 13px; margin-bottom: 32px; }
+
+    /* Verdict banner */
+    .verdict-banner {
+      border-radius: var(--radius); padding: 24px; margin-bottom: 32px;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .verdict-banner.verdadeiro { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .verdict-banner.falso { background: var(--red-bg); border: 1px solid var(--red-border); }
+    .verdict-banner.inconclusivo { background: var(--yellow-bg); border: 1px solid var(--yellow-border); }
+    .verdict-emoji { font-size: 40px; }
+    .verdict-info { flex: 1; }
+    .verdict-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 4px; }
+    .verdict-decision { font-size: 22px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .verdict-banner.verdadeiro .verdict-decision { color: var(--green); }
+    .verdict-banner.falso .verdict-decision { color: var(--red); }
+    .verdict-banner.inconclusivo .verdict-decision { color: var(--yellow); }
+    .verdict-summary { font-size: 14px; color: var(--text-secondary); margin-top: 6px; line-height: 1.5; }
+
+    .confidence-gauge { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 80px; }
+    .gauge-ring { width: 64px; height: 64px; position: relative; }
+    .gauge-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .gauge-ring circle { fill: none; stroke-width: 5; cx: 32; cy: 32; r: 28; }
+    .gauge-track { stroke: var(--border); }
+    .gauge-fill { stroke-dasharray: 175.93; stroke-linecap: round; transition: stroke-dashoffset 1s ease; }
+    .gauge-value { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; }
+    .gauge-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* Detail rounds timeline */
+    .detail-rounds { margin-bottom: 32px; }
+    .detail-rounds-header {
+      font-size: 14px; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted); margin-bottom: 16px; font-weight: 600;
+    }
+
+    /* Reasoning */
+    .reasoning-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); padding: 24px; margin-top: 24px;
+    }
+    .reasoning-card h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 16px; }
+    .reasoning-content { font-size: 14px; color: var(--text-secondary); line-height: 1.8; white-space: pre-wrap; }
+
+    /* Sources card */
+    .sources-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+    .sources-card {
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .sources-card h4 {
+      font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+      margin-bottom: 12px; font-weight: 600;
+    }
+    .sources-card.pro h4 { color: var(--green); }
+    .sources-card.contra h4 { color: var(--red); }
+    .sources-card li {
+      font-size: 12px; color: var(--text-muted); margin-bottom: 6px;
+      padding-left: 12px; position: relative; list-style: none;
+    }
+    .sources-card li::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 4px; height: 4px; border-radius: 50%; background: var(--text-muted);
+    }
+
+    /* MD in content */
+    .round-text h2, .reasoning-content h2 { font-size: 15px; color: var(--text-primary); margin: 12px 0 6px; font-weight: 600; }
+    .round-text h3, .reasoning-content h3 { font-size: 14px; color: var(--text-primary); margin: 10px 0 4px; font-weight: 600; }
+    .round-text strong, .reasoning-content strong { color: var(--text-primary); }
+    .round-text p, .reasoning-content p { margin-bottom: 6px; }
+    .round-text ul, .round-text ol, .reasoning-content ul, .reasoning-content ol { padding-left: 20px; margin-bottom: 6px; }
+    .round-text li, .reasoning-content li { margin-bottom: 3px; }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .claim-input-wrapper { flex-direction: column; }
+      .claim-btn { width: 100%; }
+      .verdict-banner { flex-direction: column; text-align: center; }
+      .round-columns { grid-template-columns: 1fr; }
+      .round-col + .round-col { border-left: none; border-top: 1px solid var(--border-subtle); }
+      .sources-grid { grid-template-columns: 1fr; }
+      .app { padding: 20px 16px; }
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.4s ease both; }
+  </style>
+</head>
+<body>
+  <div class="ambient"></div>
+
+  <div class="app">
+    <header class="header fade-in">
+      <div class="logo">
+        <div class="logo-icon">&sext;</div>
+        <h1>Agente Verificador</h1>
+      </div>
+      <p>Debate multi-agente para verificacao de fatos</p>
+    </header>
+
+    <div class="stats-bar fade-in" id="stats-bar">
+      <div class="stat-card total">
+        <div class="stat-value" id="stat-total">-</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div class="stat-card verdadeiro">
+        <div class="stat-value" id="stat-verdadeiro">-</div>
+        <div class="stat-label">Verdadeiro</div>
+      </div>
+      <div class="stat-card falso">
+        <div class="stat-value" id="stat-falso">-</div>
+        <div class="stat-label">Falso</div>
+      </div>
+      <div class="stat-card inconclusivo">
+        <div class="stat-value" id="stat-inconclusivo">-</div>
+        <div class="stat-label">Inconclusivo</div>
+      </div>
+    </div>
+
+    <div class="claim-section fade-in">
+      <div class="claim-input-wrapper">
+        <input type="text" class="claim-input" id="claim-input"
+          placeholder="Digite uma afirmacao para verificar..." autocomplete="off">
+        <button class="claim-btn" id="claim-btn" onclick="submitClaim()">Verificar</button>
+      </div>
+      <div class="duration-row">
+        <span class="duration-label">Duracao do debate:</span>
+        <div class="duration-options" id="duration-options">
+          <button class="dur-btn" data-seconds="60" onclick="setDuration(this)">1 min</button>
+          <button class="dur-btn active" data-seconds="120" onclick="setDuration(this)">2 min</button>
+          <button class="dur-btn" data-seconds="180" onclick="setDuration(this)">3 min</button>
+          <button class="dur-btn" data-seconds="300" onclick="setDuration(this)">5 min</button>
+          <button class="dur-btn" data-seconds="600" onclick="setDuration(this)">10 min</button>
+        </div>
+        <div class="duration-sep"></div>
+        <div class="claim-examples">
+          <button class="example-chip" onclick="fillExample(this)">A Terra e redonda</button>
+          <button class="example-chip" onclick="fillExample(this)">Bitcoin e deflacionario</button>
+          <button class="example-chip" onclick="fillExample(this)">Cafe faz mal a saude</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="debates-list" id="debates-list">
+      <div class="section-header">
+        <h2>Debates</h2>
+        <div class="line"></div>
+      </div>
+      <div class="debates-grid" id="debates-grid"></div>
+    </div>
+
+    <div class="detail-view" id="detail-view">
+      <button class="back-btn" onclick="showList()">&larr; Voltar</button>
+      <div id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- LIVE DEBATE OVERLAY -->
+  <div class="debate-overlay" id="debate-overlay">
+    <div class="debate-live">
+      <div class="live-header">
+        <div class="live-claim" id="live-claim"></div>
+        <div class="live-timer">
+          <div class="timer-dot"></div>
+          <span id="live-timer-text">0:00</span>
+        </div>
+        <div class="live-phase" id="live-phase">Preparando debate...</div>
+      </div>
+      <div class="rounds-timeline" id="rounds-timeline"></div>
+    </div>
+  </div>
+
+  <script>
+    // ============================================
+    // MD PARSER
+    // ============================================
+    function md(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/^### (.+)$/gm, '<h3>$1</h3>')
+        .replace(/^## (.+)$/gm, '<h2>$1</h2>')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n\n/g, '</p><p>')
+        .replace(/^- (.+)$/gm, '<li>$1</li>')
+        .replace(/(<li>[\s\S]*?<\/li>)/g, '<ul>$1</ul>')
+        .replace(/^(?!<[hulo])/gm, (m) => m ? `<p>${m}` : '');
+    }
+    function escapeHtml(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+    // ============================================
+    // STATE
+    // ============================================
+    let debates = [];
+    let selectedDuration = 120;
+    let timerInterval = null;
+
+    // ============================================
+    // DURATION
+    // ============================================
+    function setDuration(el) {
+      document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+      selectedDuration = parseInt(el.dataset.seconds);
+    }
+
+    // ============================================
+    // LOAD DATA
+    // ============================================
+    async function loadStats() {
+      try {
+        const res = await fetch('/api/stats');
+        const s = await res.json();
+        document.getElementById('stat-total').textContent = s.total;
+        document.getElementById('stat-verdadeiro').textContent = s.verdadeiro;
+        document.getElementById('stat-falso').textContent = s.falso;
+        document.getElementById('stat-inconclusivo').textContent = s.inconclusivo;
+      } catch (e) { console.error(e); }
+    }
+
+    async function loadDebates() {
+      try {
+        const res = await fetch('/api/debates');
+        debates = await res.json();
+        renderDebatesList();
+      } catch (e) { console.error(e); }
+    }
+
+    function renderDebatesList() {
+      const grid = document.getElementById('debates-grid');
+      if (debates.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><div class="empty-icon">&sext;</div><p>Nenhum debate registrado.<br>Submeta uma afirmacao para comecar.</p></div>`;
+        return;
+      }
+      grid.innerHTML = debates.map(d => {
+        const emoji = d.verdict.decision === 'verdadeiro' ? '&#10004;' : d.verdict.decision === 'falso' ? '&#10008;' : '?';
+        const date = new Date(d.timestamp).toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+        const roundsInfo = d.rounds ? `${d.rounds.length} rodadas` : '';
+        return `
+          <div class="debate-card fade-in" onclick="showDetail('${d.id}')">
+            <div class="verdict-badge ${d.verdict.decision}">${emoji}</div>
+            <div class="card-content">
+              <h3>${escapeHtml(d.claim)}</h3>
+              <div class="card-meta">
+                <span>${d.verdict.decision.toUpperCase()}</span>
+                <span>${d.verdict.confidence}%</span>
+                ${roundsInfo ? `<span>${roundsInfo}</span>` : ''}
+                <span>${date}</span>
+              </div>
+            </div>
+            <div class="card-arrow">&rarr;</div>
+          </div>`;
+      }).join('');
+    }
+
+    // ============================================
+    // DETAIL VIEW
+    // ============================================
+    function showDetail(id) {
+      const d = debates.find(x => x.id === id);
+      if (!d) return;
+
+      document.getElementById('debates-list').classList.add('hidden');
+      document.getElementById('detail-view').classList.add('active');
+
+      const emoji = d.verdict.decision === 'verdadeiro' ? '&#10004;' : d.verdict.decision === 'falso' ? '&#10008;' : '?';
+      const date = new Date(d.timestamp).toLocaleDateString('pt-BR', { weekday:'long', day:'2-digit', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit' });
+      const go = (pct) => 175.93 * (1 - pct / 100);
+      const gc = (pct) => pct >= 70 ? 'var(--green)' : pct >= 40 ? 'var(--yellow)' : 'var(--red)';
+
+      const phaseLabel = (p) => p === 'opening' ? 'Declaracao Inicial' : p === 'rebuttal' ? 'Replica' : 'Consideracoes Finais';
+
+      const roundsHtml = (d.rounds && d.rounds.length > 0) ? `
+        <div class="detail-rounds">
+          <div class="detail-rounds-header">Transcricao do Debate (${d.rounds.length} rodadas)</div>
+          ${d.rounds.map(r => `
+            <div class="round-block" style="margin-bottom: 12px;">
+              <div class="round-header">
+                <span>Rodada ${r.round}</span>
+                <span class="round-phase-tag">${phaseLabel(r.phase)}</span>
+              </div>
+              <div class="round-columns">
+                <div class="round-col pro">
+                  <div class="round-col-label">Defesa</div>
+                  <div class="round-text">${md(r.pro)}</div>
+                </div>
+                <div class="round-col contra">
+                  <div class="round-col-label">Promotoria</div>
+                  <div class="round-text">${md(r.contra)}</div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const sourcesHtml = (d.proArgument.sources?.length || d.contraArgument.sources?.length) ? `
+        <div class="sources-grid">
+          ${d.proArgument.sources?.length ? `
+            <div class="sources-card pro">
+              <h4>Fontes da Defesa</h4>
+              <ul>${d.proArgument.sources.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+            </div>` : ''}
+          ${d.contraArgument.sources?.length ? `
+            <div class="sources-card contra">
+              <h4>Fontes da Promotoria</h4>
+              <ul>${d.contraArgument.sources.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+            </div>` : ''}
+        </div>
+      ` : '';
+
+      document.getElementById('detail-content').innerHTML = `
+        <div class="fade-in">
+          <div class="detail-claim">"${escapeHtml(d.claim)}"</div>
+          <div class="detail-meta">${date} &middot; ${d.rounds ? d.rounds.length + ' rodadas' : ''} ${d.durationSeconds ? '&middot; ' + formatTime(d.durationSeconds) : ''}</div>
+
+          <div class="verdict-banner ${d.verdict.decision}">
+            <div class="verdict-emoji">${emoji}</div>
+            <div class="verdict-info">
+              <div class="verdict-label">Veredito</div>
+              <div class="verdict-decision">${d.verdict.decision}</div>
+              <div class="verdict-summary">${escapeHtml(d.verdict.summary)}</div>
+            </div>
+            <div class="confidence-gauge">
+              <div class="gauge-ring">
+                <svg viewBox="0 0 64 64">
+                  <circle class="gauge-track" />
+                  <circle class="gauge-fill" style="stroke: ${gc(d.verdict.confidence)}; stroke-dashoffset: ${go(d.verdict.confidence)}" />
+                </svg>
+                <div class="gauge-value" style="color: ${gc(d.verdict.confidence)}">${d.verdict.confidence}</div>
+              </div>
+              <div class="gauge-label">Confianca</div>
+            </div>
+          </div>
+
+          ${roundsHtml}
+
+          <div class="reasoning-card">
+            <h3>Raciocinio do Juiz</h3>
+            <div class="reasoning-content">${md(d.verdict.reasoning)}</div>
+          </div>
+
+          ${sourcesHtml}
+        </div>
+      `;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showList() {
+      document.getElementById('detail-view').classList.remove('active');
+      document.getElementById('debates-list').classList.remove('hidden');
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return m > 0 ? `${m}m${s > 0 ? s + 's' : ''}` : `${s}s`;
+    }
+
+    // ============================================
+    // SUBMIT CLAIM — LIVE DEBATE
+    // ============================================
+    function fillExample(el) {
+      document.getElementById('claim-input').value = el.textContent;
+      document.getElementById('claim-input').focus();
+    }
+
+    async function submitClaim() {
+      const input = document.getElementById('claim-input');
+      const claim = input.value.trim();
+      if (!claim) return;
+
+      const btn = document.getElementById('claim-btn');
+      btn.disabled = true;
+
+      // Show live overlay
+      const overlay = document.getElementById('debate-overlay');
+      const timeline = document.getElementById('rounds-timeline');
+      overlay.classList.add('active');
+      timeline.innerHTML = '';
+      document.getElementById('live-claim').textContent = `"${claim}"`;
+      document.getElementById('live-phase').textContent = 'Preparando debate...';
+
+      // Start timer
+      const startTime = Date.now();
+      document.getElementById('live-timer-text').textContent = '0:00';
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        const m = Math.floor(elapsed / 60);
+        const s = elapsed % 60;
+        document.getElementById('live-timer-text').textContent = `${m}:${s.toString().padStart(2, '0')}`;
+      }, 1000);
+
+      let currentRoundEl = null;
+      let lastEventType = '';
+      let resultData = null;
+
+      try {
+        const response = await fetch('/api/evaluate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ claim, durationSeconds: selectedDuration }),
+        });
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let currentEventType = '';
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+
+          for (const line of lines) {
+            if (line.startsWith('event: ')) {
+              currentEventType = line.slice(7);
+              continue;
+            }
+            if (!line.startsWith('data: ')) continue;
+
+            let data;
+            try { data = JSON.parse(line.slice(6)); } catch { continue; }
+
+            switch (currentEventType) {
+              case 'phase': {
+                document.getElementById('live-phase').textContent = data.phase;
+                // Create new round block
+                const phaseTag = data.phase.includes('Inicial') ? 'Declaracao Inicial'
+                  : data.phase.includes('Finais') ? 'Consideracoes Finais'
+                  : data.phase;
+                currentRoundEl = document.createElement('div');
+                currentRoundEl.className = 'round-block';
+                currentRoundEl.innerHTML = `
+                  <div class="round-header">
+                    <span>Rodada ${data.round}</span>
+                    <span class="round-phase-tag">${escapeHtml(phaseTag)}</span>
+                  </div>
+                  <div class="round-columns">
+                    <div class="round-col pro">
+                      <div class="round-col-label">Defesa</div>
+                      <div class="round-text pending" id="round-${data.round}-pro">Aguardando argumento...</div>
+                    </div>
+                    <div class="round-col contra">
+                      <div class="round-col-label">Promotoria</div>
+                      <div class="round-text pending" id="round-${data.round}-contra">Aguardando argumento...</div>
+                    </div>
+                  </div>
+                `;
+                timeline.appendChild(currentRoundEl);
+                currentRoundEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                break;
+              }
+              case 'pro': {
+                const el = document.getElementById(`round-${data.round}-pro`);
+                if (el) { el.className = 'round-text'; el.innerHTML = md(data.content); }
+                // Scroll to see new content
+                if (currentRoundEl) currentRoundEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                break;
+              }
+              case 'contra': {
+                const el = document.getElementById(`round-${data.round}-contra`);
+                if (el) { el.className = 'round-text'; el.innerHTML = md(data.content); }
+                if (currentRoundEl) currentRoundEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                break;
+              }
+              case 'closing_pro': {
+                // Find the last round block's pro column
+                const proCols = timeline.querySelectorAll('[id$="-pro"]');
+                const lastPro = proCols[proCols.length - 1];
+                if (lastPro) { lastPro.className = 'round-text'; lastPro.innerHTML = md(data.content); }
+                break;
+              }
+              case 'closing_contra': {
+                const contraCols = timeline.querySelectorAll('[id$="-contra"]');
+                const lastContra = contraCols[contraCols.length - 1];
+                if (lastContra) { lastContra.className = 'round-text'; lastContra.innerHTML = md(data.content); }
+                break;
+              }
+              case 'judging': {
+                document.getElementById('live-phase').textContent = 'Juiz avaliando argumentos...';
+                const judgingEl = document.createElement('div');
+                judgingEl.className = 'judging-block';
+                judgingEl.innerHTML = `<div class="spinner"></div><h3>Juiz analisando o debate</h3><p>Avaliando todos os argumentos apresentados...</p>`;
+                timeline.appendChild(judgingEl);
+                judgingEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+                break;
+              }
+              case 'result': {
+                resultData = data;
+                break;
+              }
+              case 'error': {
+                document.getElementById('live-phase').textContent = 'Erro: ' + (data.message || 'desconhecido');
+                break;
+              }
+            }
+          }
+        }
+
+        // Done
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        await Promise.all([loadStats(), loadDebates()]);
+        input.value = '';
+
+        // Close overlay and show result
+        overlay.classList.remove('active');
+        if (resultData && resultData.id) {
+          showDetail(resultData.id);
+        } else {
+          showList();
+        }
+
+      } catch (e) {
+        console.error(e);
+        document.getElementById('live-phase').textContent = 'Erro: ' + e.message;
+        clearInterval(timerInterval);
+        setTimeout(() => { overlay.classList.remove('active'); }, 3000);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('claim-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitClaim();
+    });
+
+    // ============================================
+    // INIT
+    // ============================================
+    loadStats();
+    loadDebates();
+  </script>
+</body>
+</html>
